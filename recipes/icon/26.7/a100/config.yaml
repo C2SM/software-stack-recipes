@@ -10,7 +10,8 @@ spack:
       commit: v1.1.1.0
     builtin:
       repo: https://github.com/spack/spack-packages.git
-      commit: releases/v2026.06
+      # releases/v2026.10 head (2026-11-06): has eccodes-cosmo-resources 2.47.0.2 and libfabric 2.6.0 (was releases/v2026.06)
+      commit: 3ebd010da9b44edbfd14adc1f08d2c1a129e3f6a
 description: "Compilers and libraries required to build ICON"
 default-view: icon
 version: 2
