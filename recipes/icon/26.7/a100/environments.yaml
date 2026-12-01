@@ -20,9 +20,11 @@ icon:
     - serialbox +fortran +netcdf %c,cxx,fortran=nvhpc
     # remove: not part of MCH production ICON stack
     #- cdo
-    #- nccl@2.29.2
-    #- nccl-tests
-    #- aws-ofi-nccl@1.17.2
+    # everything needed for nccl on SS11 (ghex NCCL backend); versions as Ben's pytorch/v2.14.1 linard recipe,
+    # repo/packages overrides add them to spack-packages v2026.10.1 (tops out at nccl 2.29.7, aws-ofi-nccl 1.19.0)
+    - nccl@2.30.7-1
+    - nccl-tests@2.18.2
+    - aws-ofi-nccl@1.20.0
     # extras
     - libfyaml
     - zlib-ng
