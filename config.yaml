@@ -38,6 +38,9 @@ clusters:
         partition: 'normal'
         variables:
           F7T_URL: "https://api.cscs.ch/cw/firecrest/v2"
+          SLURM_GPUS_PER_NODE: '4'
+          SLURM_EXCLUSIVE: ''
+          SLURM_NODES: '1'
     runner: f7t
 uenvs:
   climana:
@@ -55,11 +58,11 @@ uenvs:
       deploy:
         balfrin: [zen3]
   fdb:
-    "5.21":
+    "5.25":
       recipes:
-        zen2: '5.21'
-        zen3: '5.21'
-        a100: '5.21'
+        zen2: '5.25'
+        zen3: '5.25'
+        a100: '5.25'
   icon:
     "26.7":
       recipes:
@@ -90,5 +93,28 @@ uenvs:
     "25.2":
       recipes:
         gh200: '25.2/gh200'
+      deploy:
+        santis: [gh200]
+  sirocco:
+    "v0.1.0":
+      recipes:
+        gh200: 'v0.1.0/gh200'
+      deploy:
+        santis: [gh200]
+      mount: "/user-tools"
+  eobs-lab:
+    "1.1":
+      recipes:
+        gh200: '1.1/gh200'
+      deploy:
+        santis: [gh200]
+    "1.2":
+      recipes:
+        gh200: '1.2/gh200'
+      deploy:
+        santis: [gh200]
+    "1.3":
+      recipes:
+        gh200: '1.3/gh200'
       deploy:
         santis: [gh200]
