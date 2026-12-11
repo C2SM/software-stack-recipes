@@ -76,7 +76,7 @@ mkdir -p "$helper_dir"
 cp -f "$helper_src" "$helper_dir/"
 
 # --- Remove the wheel files that spack provides (lib wheels, pyproj) ---
-# The dist-info stays, so that pip still sees the packages as installed.
+# The dist-info stays, so that pip still sees the packages as installed -> no reinstall in user-created venvs
 venv_site={{ env.mount }}/venvs/fdb/lib/python3.11/site-packages
 rm -rf $venv_site/{atlaslib_ecmwf,eccodeslib,eckitlib,eckitlib.libs,fdb5lib,metkitlib,mirlib,odclib,pyproj,pyproj.libs}
 
