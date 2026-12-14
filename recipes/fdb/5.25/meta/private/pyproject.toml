@@ -17,7 +17,7 @@ priority = "supplemental"
 [tool.poetry.dependencies]
 python = "~3.11"
 pyfdb = "5.25.0.33"
-fdb-utils = { git = "https://github.com/MeteoSwiss/fdb-utils.git", tag = "1.5.9"}
+pygribjump = "~0.13.1.33"
 ipykernel = "*"
 polytope-client = "^0.7.10"
 nbconvert = "*"
