@@ -45,7 +45,7 @@ popd
 python - > {{ env.mount }}/venvs/fdb/uenv-constraints.txt <<'EOF'
 import importlib.metadata as md
 names = {"atlaslib-ecmwf", "eccodes", "eccodeslib", "eckit", "eckitlib", "fdb5lib", "findlibs", "metkitlib",
-         "mir-python", "mirlib", "odclib", "pyfdb", "pygribjump", "pyodc", "pyproj"}
+         "mir-python", "mirlib", "odclib", "pyfdb", "pygribjump", "pymetkit", "pyodc", "pyproj"}
 # pin only the packages that are installed
 for name, version in sorted((d.metadata["Name"], d.version) for d in md.distributions()):
     if name in names:
