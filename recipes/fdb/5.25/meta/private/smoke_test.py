@@ -16,6 +16,7 @@ import tempfile
 import eccodes
 import pyfdb  # noqa: F401
 import pygribjump  # noqa: F401
+import pymetkit  # noqa: F401
 import eckit.geo  # noqa: F401
 import mir
 import pyproj
