@@ -9,7 +9,7 @@ spack:
       commit: v1.1.1.0
     builtin:
       repo: https://github.com/spack/spack-packages.git
-      commit: v2026.06.0
+      commit: 2c5ee59f89565e5903d5e56103e2003de0a8a409  # develop on 15.12.2026
 modules: true
 description: "Compilers and libraries required to build ICON"
 version: 2
