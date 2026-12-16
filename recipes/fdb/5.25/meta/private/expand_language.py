@@ -19,6 +19,20 @@ def convert_nested_lists(obj):
         return obj
 
 
+class MetkitLoader(yaml.SafeLoader):
+    # Merge all "<<" keys in file order, a later value replaces an earlier one (same as the eckit YAML parser).
+    # PyYAML (except 6.0.4) keeps only the last "<<" key of a mapping.
+    def flatten_mapping(self, node):
+        merged = []
+        for key_node, value_node in node.value:
+            if key_node.tag == "tag:yaml.org,2002:merge":
+                self.flatten_mapping(value_node)
+                merged.extend(value_node.value)
+            else:
+                merged.append((key_node, value_node))
+        node.value = merged
+
+
 class NoAliasDumper(yaml.SafeDumper):
     def ignore_aliases(self, data):
         return True
@@ -38,7 +52,7 @@ def main():
     args = parser.parse_args()
 
     with open(args.langyaml, "r") as file:
-        metkit_lang = yaml.safe_load(file)
+        metkit_lang = yaml.load(file, Loader=MetkitLoader)
 
     metkit_lang["_field"]["model"]["type"].append(
         {

@@ -6,6 +6,7 @@ clusters:
         partition: 'normal'
         variables:
           F7T_URL: 'https://api.cscs.ch/mch/firecrest/v2'
+          SLURM_ACCOUNT: 's83c-0'
       -
         uarch: 'zen3'
         partition: 'postproc'
@@ -14,6 +15,7 @@ clusters:
           SLURM_EXCLUSIVE: ''
           SLURM_NODES: '1'
           SLURM_CPU_BIND: 'none'
+          SLURM_ACCOUNT: 's83c-0'
     runner: f7t
   linard:
     targets:
